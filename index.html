@@ -492,7 +492,7 @@ const firebaseConfig = {
 };
 // ▲▲▲ วาง firebaseConfig ของคุณที่นี่ ▲▲▲
 
-const APP_VERSION = "12.0-tie-line-exact-columns";
+const APP_VERSION = "12.1-firestore-login-document";
 window.__CROD_VERSION__ = APP_VERSION;
 console.log("CROD Transmission Line", APP_VERSION);
 
@@ -500,6 +500,7 @@ const COLLECTION = "crodtransmissionline";
 const CONTACT_COLLECTION = "ContactTransmissionTerm";
 const TIE_LINE_COLLECTION = "tie_line_crod";
 const USER_PASSWORD_COLLECTION = "web_user_password";
+const USER_PASSWORD_DOCUMENT = "radomboon";
 
 // ── State ─────────────────────────────────────────────────
 let db, allData = [], contactData = [], sortCol = "ลำดับ", sortDir = 1;
@@ -594,7 +595,7 @@ document.getElementById("inp-pass").addEventListener("keydown", e => {
   if (e.key === "Enter") doLogin();
 });
 
-// Document ID ใน web_user_password ต้องตรงกับ username เช่น radomboon
+// Document ID คงที่ตาม Firestore; ตรวจสอบ username และ password จากฟิลด์ในเอกสาร
 // Fields: username (string), password (string)
 async function doLogin() {
   const u = document.getElementById("inp-user").value.trim();
@@ -611,7 +612,7 @@ async function doLogin() {
   btn.textContent = "กำลังตรวจสอบ...";
 
   try {
-    const userSnap = await getDoc(doc(db, USER_PASSWORD_COLLECTION, u));
+    const userSnap = await getDoc(doc(db, USER_PASSWORD_COLLECTION, USER_PASSWORD_DOCUMENT));
 
     if (!userSnap.exists()) {
       errEl.textContent = "Username หรือ Password ไม่ถูกต้อง";
